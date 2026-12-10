@@ -3,8 +3,12 @@ from PIL import ImageColor
 from .canvas import canvas
 
 
+def _name(value) -> str:
+    return str(value).strip().strip("\"'").strip()
+
+
 def _color(value) -> tuple:
-    return ImageColor.getrgb(str(value).strip())
+    return ImageColor.getrgb(_name(value))
 
 
 def _int(value) -> int:
@@ -27,7 +31,7 @@ def fill_background(color: str) -> dict:
     """
     try:
         canvas.reset(_color(color))
-        return _ok(f"canvas filled with {color}")
+        return _ok(f"canvas filled with {_name(color)}")
     except (ValueError, TypeError) as error:
         return _error(error)
 
@@ -46,7 +50,7 @@ def draw_rectangle(x1: int, y1: int, x2: int, y2: int, color: str) -> dict:
         xa, ya, xb, yb = _int(x1), _int(y1), _int(x2), _int(y2)
         box = [min(xa, xb), min(ya, yb), max(xa, xb), max(ya, yb)]
         canvas.draw.rectangle(box, fill=_color(color))
-        return _ok(f"rectangle ({box[0]},{box[1]})-({box[2]},{box[3]}) in {color}")
+        return _ok(f"rectangle ({box[0]},{box[1]})-({box[2]},{box[3]}) in {_name(color)}")
     except (ValueError, TypeError) as error:
         return _error(error)
 
@@ -65,7 +69,7 @@ def draw_ellipse(center_x: int, center_y: int, radius_x: int, radius_y: int, col
         cx, cy = _int(center_x), _int(center_y)
         rx, ry = max(1, abs(_int(radius_x))), max(1, abs(_int(radius_y)))
         canvas.draw.ellipse([cx - rx, cy - ry, cx + rx, cy + ry], fill=_color(color))
-        return _ok(f"ellipse at ({cx},{cy}) radii {rx}x{ry} in {color}")
+        return _ok(f"ellipse at ({cx},{cy}) radii {rx}x{ry} in {_name(color)}")
     except (ValueError, TypeError) as error:
         return _error(error)
 
@@ -83,7 +87,7 @@ def draw_polygon(points: list[int], color: str) -> dict:
             raise ValueError("points needs an even number of values and at least 3 corners")
         corners = list(zip(values[0::2], values[1::2]))
         canvas.draw.polygon(corners, fill=_color(color))
-        return _ok(f"polygon with {len(corners)} corners in {color}")
+        return _ok(f"polygon with {len(corners)} corners in {_name(color)}")
     except (ValueError, TypeError) as error:
         return _error(error)
 
@@ -103,7 +107,7 @@ def draw_line(x1: int, y1: int, x2: int, y2: int, color: str, width: int) -> dic
         thickness = min(20, max(1, _int(width)))
         start, end = (_int(x1), _int(y1)), (_int(x2), _int(y2))
         canvas.draw.line([start, end], fill=_color(color), width=thickness)
-        return _ok(f"line {start}-{end} width {thickness} in {color}")
+        return _ok(f"line {start}-{end} width {thickness} in {_name(color)}")
     except (ValueError, TypeError) as error:
         return _error(error)
 
