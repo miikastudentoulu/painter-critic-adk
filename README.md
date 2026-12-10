@@ -1,0 +1,32 @@
+# Painter/Critic agents with Google ADK
+
+Two agents draw a picture together on a 200x200 canvas. The Painter draws with drawing tools and the Critic looks at the saved image and gives feedback. The rounds run in an ADK LoopAgent until the Critic stops them or 30 rounds are done. The model is Gemma 4 31B and Lehmus needs the University of Oulu VPN.
+
+## Setup
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Python 3.11 or newer is needed. Copy `.env.example` to `.env` and fill in the API keys. `MODEL_PROVIDER=bedrock` uses the course's backup endpoint and works without the VPN.
+
+## Run
+
+```bash
+python check_model.py
+python main.py
+```
+
+`check_model.py` checks that the model works with tools and images. The round images and the conversation log are saved in the output folder.
+
+## Subject
+
+A Finnish summer cottage by a lake at sunset: a red wooden cabin with white window frames and a dark gray roof standing on a green shore, two tall dark green spruce trees next to the cabin, a calm blue lake in the lower part of the picture with a small wooden jetty, and a low orange sun in an orange and pink sky with its reflection on the water.
+
+## Design
+
+The system uses the generator-critic pattern with a LoopAgent because every round is the same two steps. The Painter draws, the Critic reviews and ends the loop with exit_loop when the drawing is good enough. The Critic's review goes to the Painter through the session state. Both agents get the canvas as an image before every model call and the Painter's copy has a coordinate grid so it can see where to draw.
+
+The Painter has five tools: fill_background, draw_rectangle, draw_ellipse, draw_polygon and draw_line. Each call draws a whole shape so every round shows visible progress and together they cover everything a simple scene needs.
