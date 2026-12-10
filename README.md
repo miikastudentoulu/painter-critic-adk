@@ -42,3 +42,7 @@ The first round already had every element of the subject in place. The layers wo
 Many of the Critic's next steps made things worse. In round 5 it asked for a smaller sun but gave a bigger radius so the sun kept growing. Large paint-over rectangles on the back layer left patches in the shore and water and in round 30 a sky fix painted orange over the right side of the shore. The Critic was not always right about what it saw. It sometimes said the white window frames were missing when they were there and it commented on the jetty in every review. When it rejected a round it had already written its next steps for the rejected image and not for the restored one. The Painter then followed steps that did not fit the canvas and round 25 got messy again. The score stayed between 4 and 7 so the Critic never reached the 8/10 it needed to stop.
 
 In the first full run with an older version the Critic stopped at round 29 with 9/10 although the picture was messier than in round 1. That run is why the Critic now compares the drawing before and after each round and can undo a round.
+
+## AI use
+
+I used Claude (Anthropic) to help write the code and the README text including the observations. I set up and ran the system, checked the images and logs from the test runs and the full runs and chose which run to submit.
