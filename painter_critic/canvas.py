@@ -5,15 +5,29 @@ from PIL import Image, ImageDraw, ImageFont
 
 from .config import BACKGROUND, CANVAS_SIZE, GRID_STEP, VIEW_SCALE
 
+LAYERS = ("back", "front")
+
 
 class Canvas:
     def __init__(self, size: int = CANVAS_SIZE):
         self.size = size
         self.reset()
 
-    def reset(self, color=BACKGROUND):
-        self.image = Image.new("RGB", (self.size, self.size), color)
-        self.draw = ImageDraw.Draw(self.image)
+    def reset(self):
+        self.layers = {
+            "back": Image.new("RGBA", (self.size, self.size), BACKGROUND),
+            "front": Image.new("RGBA", (self.size, self.size), (0, 0, 0, 0)),
+        }
+
+    def fill_back(self, color):
+        self.layers["back"] = Image.new("RGBA", (self.size, self.size), color)
+
+    def draw(self, layer: str) -> ImageDraw.ImageDraw:
+        return ImageDraw.Draw(self.layers[layer])
+
+    @property
+    def image(self) -> Image.Image:
+        return Image.alpha_composite(self.layers["back"], self.layers["front"]).convert("RGB")
 
     def save(self, path: Path):
         self.image.save(path)

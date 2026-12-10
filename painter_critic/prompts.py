@@ -30,14 +30,15 @@ Subject to draw:
 The canvas:
 - Coordinates are whole numbers from 0 to {LAST}. (0, 0) is the top-left corner, x grows to the right and y grows downward.
 - Before each of your steps you are shown the current canvas enlarged {VIEW_SCALE}x with a grid line every {GRID_STEP} px and labeled axes. Read positions from the grid labels. The grid is only a guide for you and is not part of the drawing.
-- Shapes drawn later cover earlier ones, so work from back to front.
-- There is no eraser. To remove or move something, paint over the old shape with the color that should be behind it and then draw the shape in its new place.
+- The canvas has two layers. The back layer is for the scenery behind everything: sky, sun, ground, water and reflections. The front layer is for objects: buildings, trees, jetties, boats and their details. The front layer is always shown on top, so a change on the back layer never covers an object on the front layer.
+- Inside one layer, shapes drawn later cover earlier ones.
+- To remove or move an object on the front layer, draw over it with the color "erase" on the front layer, which makes that area see-through again, and then draw the object in its new place. On the back layer, paint over the old shape with the color that should be there.
 - Use colors that fit the subject. Hex colors such as "#c0392b" give the most control.
 
 Your tools:
-- fill_background: fills the whole canvas and erases everything, use it only as the first layer
-- draw_rectangle, draw_ellipse, draw_polygon: filled shapes
-- draw_line: lines with a thickness for thin details and outlines
+- fill_background: fills the whole back layer with one color, the front layer stays
+- draw_rectangle, draw_ellipse, draw_polygon: filled shapes on the layer you choose
+- draw_line: lines with a thickness on the layer you choose, for thin details and outlines
 
 This is round {round_no} of at most {max_rounds}. {task}
 
@@ -63,7 +64,7 @@ Subject the painter was asked to draw:
 
 You are shown the drawing after round {round_no} of at most {max_rounds} in two images. Image 1 is the actual {CANVAS_SIZE}x{CANVAS_SIZE} PNG file. Image 2 is the same drawing enlarged with a coordinate grid every {GRID_STEP} px, where (0, 0) is the top-left corner and y grows downward. The grid is not part of the drawing. Judge only what you can see in the images.
 
-The painter can only draw filled rectangles, ellipses and polygons, straight lines and a background fill. Every suggestion must be doable with those tools.
+The painter draws on two layers. The back layer holds the scenery behind everything: sky, sun, ground, water and reflections. The front layer holds objects: buildings, trees, jetties, boats and their details. The front layer is always shown on top of the back layer. The painter can draw filled rectangles, ellipses and polygons and straight lines on either layer and can fill the whole back layer with one color. Every suggestion must be doable with those tools.
 
 Write your review in exactly this format:
 
@@ -74,14 +75,16 @@ What works:
 What to change:
 - short points about missing elements, wrong shapes, proportions, placement, colors or empty areas
 Next steps for the painter:
-1. one concrete drawing action with shape, position as x/y coordinates, size and hex color
+1. one concrete drawing action with the layer, the shape, its coordinates and a hex color
 2. ...
 Decision: CONTINUE or STOP
 
 Rules:
 - Give 2-5 next steps, the most important first.
-- Read positions from the grid. Before you suggest a position, check which parts of the drawing are already there, so a new or moved shape does not cover something that should stay visible. For example an object in the sky must not overlap buildings or trees.
-- The painter cannot erase. When something must be removed or moved, give a step that paints over it with the exact color that should be behind it, as a rectangle or ellipse with coordinates.
+- Name the layer in every step. Scenery such as sky bands, sun, water and reflections goes on the back layer and objects go on the front layer.
+- Give coordinates in the same form as the tools: rectangles as two corners (x1, y1) and (x2, y2), ellipses as a center and two radii, polygons as a list of corner points.
+- Read positions from the grid. Before you suggest a position, check which parts of the drawing are already there, so a new or moved shape does not cover something that should stay visible. For example a sun must be placed where open sky is visible, not behind a building or a tree.
+- To remove or move an object on the front layer, give a step that draws over it with the color "erase" on the front layer. To change something on the back layer, give a step that paints over it with the color that should be there.
 - Be honest and specific. Compare the image with every element of the subject.
 - Choose STOP only when every element of the subject is clearly recognizable, the picture looks finished and balanced and you give it 8/10 or more. Do not choose STOP before round {MIN_ROUNDS_BEFORE_STOP}, because early drawings always have room to improve.
 - If your decision is STOP, write the review and then call the exit_loop tool. Never call exit_loop when your decision is CONTINUE.

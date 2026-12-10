@@ -30,3 +30,5 @@ A Finnish summer cottage by a lake at sunset: a red wooden cabin with white wind
 The system uses the generator-critic pattern with a LoopAgent because every round is the same two steps. The Painter draws, the Critic reviews and ends the loop with exit_loop when the drawing is good enough. The Critic's review goes to the Painter through the session state. Both agents get the canvas as an image before every model call and the Painter's copy has a coordinate grid so it can see where to draw.
 
 The Painter has five tools: fill_background, draw_rectangle, draw_ellipse, draw_polygon and draw_line. Each call draws a whole shape so every round shows visible progress and together they cover everything a simple scene needs.
+
+The canvas has a back layer for the sky, ground and water and a front layer for the cabin, trees and jetty. In the first tests the Critic asked for a sky band that covered the cabin. With the layers a change to the background can no longer cover the objects. The color "erase" clears an area of the front layer so objects can be moved.
