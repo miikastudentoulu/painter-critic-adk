@@ -13,6 +13,8 @@ SUBJECT = (
     "A Finnish summer cottage by a lake at sunset: a red wooden cabin with "
     "white window frames and a dark gray roof standing on a green shore, two "
     "tall dark green spruce trees next to the cabin, a calm blue lake in the "
-    "lower part of the picture with a small wooden jetty, and a low orange sun "
-    "in an orange and pink sky with its reflection on the water."
+    "lower part of the picture with a small wooden jetty, an orange and pink "
+    "sunset sky, and a low orange sun in open sky on the right side of the "
+    "picture, not hidden by the cabin or the trees, with its reflection on the "
+    "water below it."
 )

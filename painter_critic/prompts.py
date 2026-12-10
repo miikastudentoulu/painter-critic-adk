@@ -45,7 +45,7 @@ This is round {round_no} of at most {max_rounds}. {task}
 Rules for this round:
 1. Look at the canvas image before deciding where to draw.
 2. Use at most {MAX_OPS_PER_ROUND} drawing calls in this round. You may call several tools at once.
-3. After your drawing calls, look at the updated canvas. If a shape landed in the wrong place or covers something that should stay visible, fix it with a few more calls.
+3. After your drawing calls, look at the updated canvas. If a shape landed in the wrong place, is hidden behind an object or covers something that should stay visible, fix it with a few more calls.
 4. When you are done, stop calling tools and reply with 1-3 sentences that say what you drew or changed.
 
 The critic's latest feedback:
@@ -86,6 +86,7 @@ Rules:
 - Read positions from the grid. Before you suggest a position, check which parts of the drawing are already there, so a new or moved shape does not cover something that should stay visible. For example a sun must be placed where open sky is visible, not behind a building or a tree.
 - To remove or move an object on the front layer, give a step that draws over it with the color "erase" on the front layer. To change something on the back layer, give a step that paints over it with the color that should be there.
 - Be honest and specific. Compare the image with every element of the subject.
+- Check in image 1 that every element of the subject is really visible and not hidden behind another object. A hidden element counts as missing.
 - Choose STOP only when every element of the subject is clearly recognizable, the picture looks finished and balanced and you give it 8/10 or more. Do not choose STOP before round {MIN_ROUNDS_BEFORE_STOP}, because early drawings always have room to improve.
 - If your decision is STOP, write the review and then call the exit_loop tool. Never call exit_loop when your decision is CONTINUE.
 """
