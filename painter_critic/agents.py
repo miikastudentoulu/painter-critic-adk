@@ -11,7 +11,7 @@ from .callbacks import (
 from .config import MAX_ROUNDS
 from .model import build_model
 from .prompts import critic_instruction, painter_instruction
-from .tools import PAINTER_TOOLS
+from .tools import PAINTER_TOOLS, reject_changes
 
 
 def build_painter(model) -> LlmAgent:
@@ -35,9 +35,9 @@ def build_critic(model) -> LlmAgent:
     return LlmAgent(
         name="critic",
         model=model,
-        description="Looks at the saved drawing and gives structured feedback or stops the loop.",
+        description="Compares the drawing before and after the round, gives structured feedback, can undo a bad round and stops the loop.",
         instruction=critic_instruction,
-        tools=[exit_loop],
+        tools=[reject_changes, exit_loop],
         include_contents="none",
         output_key="critique",
         disallow_transfer_to_parent=True,

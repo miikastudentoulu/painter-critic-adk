@@ -7,7 +7,7 @@ from google.adk.tools.tool_context import ToolContext
 from google.genai import types
 from PIL import Image
 
-from .canvas import canvas, grid_view
+from .canvas import canvas, enlarged, grid_view
 from .config import GRID_STEP, MAX_OPS_PER_ROUND, VIEW_SCALE
 
 HARD_STOP_OPS = MAX_OPS_PER_ROUND + 5
@@ -29,6 +29,7 @@ def start_painter_round(callback_context: CallbackContext):
     state = callback_context.state
     state["round"] = state.get("round", 0) + 1
     state["ops"] = 0
+    canvas.checkpoint()
     return None
 
 
@@ -77,17 +78,19 @@ def save_round_image(callback_context: CallbackContext):
 
 
 def show_drawing_to_critic(callback_context: CallbackContext, llm_request: LlmRequest):
+    round_no = callback_context.state.get("round")
     path = Path(callback_context.state["last_image"])
-    data = path.read_bytes()
     with Image.open(path) as image:
-        enlarged = grid_view(image)
+        after = image.convert("RGB")
     add_to_user_message(
         llm_request,
         [
-            types.Part(text=f"Image 1: {path.name}, the actual drawing after round {callback_context.state.get('round')}."),
-            image_part(data),
-            types.Part(text=f"Image 2: the same drawing enlarged {VIEW_SCALE}x with a coordinate grid every {GRID_STEP} px."),
-            image_part(enlarged),
+            types.Part(text=f"Image A: the drawing before round {round_no}, enlarged {VIEW_SCALE}x."),
+            image_part(enlarged(canvas.saved_image)),
+            types.Part(text=f"Image B: {path.name}, the drawing after round {round_no}, enlarged {VIEW_SCALE}x."),
+            image_part(enlarged(after)),
+            types.Part(text=f"Image C: image B with a coordinate grid every {GRID_STEP} px."),
+            image_part(grid_view(after)),
         ],
     )
     return None

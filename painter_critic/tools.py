@@ -1,3 +1,4 @@
+from google.adk.tools.tool_context import ToolContext
 from PIL import ImageColor
 
 from .canvas import LAYERS, canvas
@@ -132,6 +133,18 @@ def draw_line(layer: str, x1: int, y1: int, x2: int, y2: int, color: str, width:
         return _ok(f"line {start}-{end} width {thickness} in {_name(color)} on the {target} layer")
     except (ValueError, TypeError) as error:
         return _error(error)
+
+
+def reject_changes(reason: str, tool_context: ToolContext) -> dict:
+    """Undoes all of the painter's changes from this round, so the drawing goes back to image A, the drawing from before this round. Use it only when the new drawing is clearly worse than image A.
+
+    Args:
+        reason: One sentence that says what got worse.
+    """
+    canvas.rollback()
+    tool_context.state["rejected_round"] = tool_context.state.get("round")
+    tool_context.state["rejected_reason"] = reason
+    return {"status": "ok", "result": "The painter's changes from this round were undone. The drawing is now image A again."}
 
 
 PAINTER_TOOLS = [fill_background, draw_rectangle, draw_ellipse, draw_polygon, draw_line]

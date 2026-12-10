@@ -27,7 +27,7 @@ A Finnish summer cottage by a lake at sunset: a red wooden cabin with white wind
 
 ## Design
 
-The system uses the generator-critic pattern with a LoopAgent because every round is the same two steps. The Painter draws, the Critic reviews and ends the loop with exit_loop when the drawing is good enough. The Critic's review goes to the Painter through the session state. Both agents get the canvas as an image before every model call and the Painter's copy has a coordinate grid so it can see where to draw.
+The system uses the generator-critic pattern with a LoopAgent because every round is the same two steps. The Painter draws, the Critic reviews and ends the loop with exit_loop when the drawing is good enough. The Critic sees the drawing before and after each round. If a round made the drawing clearly worse it calls reject_changes and the canvas goes back to how it was before the round. The Critic's review goes to the Painter through the session state. Both agents get the canvas as an image before every model call and the Painter's copy has a coordinate grid so it can see where to draw.
 
 The Painter has five tools: fill_background, draw_rectangle, draw_ellipse, draw_polygon and draw_line. Each call draws a whole shape so every round shows visible progress and together they cover everything a simple scene needs.
 

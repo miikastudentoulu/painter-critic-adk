@@ -18,6 +18,13 @@ class Canvas:
             "back": Image.new("RGBA", (self.size, self.size), BACKGROUND),
             "front": Image.new("RGBA", (self.size, self.size), (0, 0, 0, 0)),
         }
+        self.checkpoint()
+
+    def checkpoint(self):
+        self.saved = {name: layer.copy() for name, layer in self.layers.items()}
+
+    def rollback(self):
+        self.layers = {name: layer.copy() for name, layer in self.saved.items()}
 
     def fill_back(self, color):
         self.layers["back"] = Image.new("RGBA", (self.size, self.size), color)
@@ -28,6 +35,10 @@ class Canvas:
     @property
     def image(self) -> Image.Image:
         return Image.alpha_composite(self.layers["back"], self.layers["front"]).convert("RGB")
+
+    @property
+    def saved_image(self) -> Image.Image:
+        return Image.alpha_composite(self.saved["back"], self.saved["front"]).convert("RGB")
 
     def save(self, path: Path):
         self.image.save(path)
@@ -40,6 +51,10 @@ def png_bytes(image: Image.Image) -> bytes:
     buffer = io.BytesIO()
     image.save(buffer, format="PNG")
     return buffer.getvalue()
+
+
+def enlarged(image: Image.Image, scale: int = VIEW_SCALE) -> bytes:
+    return png_bytes(image.convert("RGB").resize((image.width * scale, image.height * scale), Image.NEAREST))
 
 
 def grid_view(image: Image.Image, step: int = GRID_STEP, scale: int = VIEW_SCALE) -> bytes:
